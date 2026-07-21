@@ -224,7 +224,7 @@ public class DACArecipient
 		return this.surname.equals(other.surname) && this.givenName.equals(other.givenName)
 				&& this.uscisNumber.equals(other.uscisNumber) && this.countryOfOrigin.equals(other.countryOfOrigin)
 				&& this.birthday == other.birthday && this.validFromDate == other.validFromDate
-				&& this.expirationDate == other.expirationDate;
+				&& this.expirationDate == other.expirationDate && this.sex == other.sex;
 	}
 
  
