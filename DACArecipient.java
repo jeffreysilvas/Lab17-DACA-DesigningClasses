@@ -1,7 +1,7 @@
 /**
  * Represents one person receiving deferred action for childhood arrivals (DACA).
  * 
- * <TODO add @author info here for all group-mates!>
+ * @author Jeffrey Silvas
  *
  *	@version 1.1
  **/
@@ -37,6 +37,10 @@
 + setExpirationDate(expirationDate : int) : void
 + setSex(sex : char) : void
 + setAll(surname:String, givenName:String, uscisNumber:String, countryOfOrigin:String, birthday:int, validFromDate:int, expirationDate:int,sex:char) : void
++ toString() : String
++ equals(other:DACArecipient) : boolean
++ printCard() : String
++ jdnToDate(j : int) : String
 -----------------------------------------
 */
 
@@ -73,33 +77,158 @@ public class DACArecipient
   private char sex;
 
 	/***** ACCESSORS *****/
-	//TODO: Copy the accessors you wrote in the previous lab and insert them here.
+
+	/**
+	 * @return Surname of DACArecipient
+	 * **/
+	public String getSurname() {
+		return surname;
+	}
+
+	/**
+	 * @return Given name of DACArecipient
+	 * **/
+	public String getGivenName() {
+		return givenName;
+	}
+
+	/**
+	 * @return USCIS number of DACArecipient
+	 * **/
+	public String getUscisNumber() {
+		return uscisNumber;
+	}
+
+	/**
+	 * @return Country of origin of DACArecipient
+	 * **/
+	public String getCountryOfOrigin() {
+		return countryOfOrigin;
+	}
+
+	/**
+	 * @return Sex of DACArecipient
+	 * **/
+	public char getSex() {
+		return sex;
+	}
+
+	/**
+	 * @return Birthday of DACArecipient as JDN
+	 * **/
+	public int getBirthday() {
+		return birthday;
+	}
+
+	/**
+	 * @return Valid from date of DACArecipient as JDN
+	 * **/
+	public int getValidFromDate() {
+		return validFromDate;
+	}
+
+	/**
+	 * @return Expiration date of DACArecipient as JDN
+	 * **/
+	public int getExpirationDate() {
+		return expirationDate;
+	}
 
 	/***** MUTATORS *****/
-	//TODO: Copy the mutators you wrote in the previous lab and insert them here.
-    
-  /**DESCRIPTION: Assigns parameters to corresponding instance variables of calling DACArecipient. */
-	public void setAll(String surname, String givenName, String uscisNumber, String countryOfOrigin, int birthday, int validFromDate, int expirationDate, char sex)
-	{
+
+	/**
+	 * @param surname Surname of DACArecipient
+	 * **/
+	public void setSurname(String surname) {
 		this.surname = surname;
+	}
+
+	/**
+	 * @param givenName Given name of DACArecipient
+	 * **/
+	public void setGivenName(String givenName) {
 		this.givenName = givenName;
+	}
+
+	/**
+	 * @param uscisNumber USCIS number of DACArecipient
+	 * **/
+	public void setUscisNumber(String uscisNumber) {
 		this.uscisNumber = uscisNumber;
+	}
+
+	/**
+	 * @param countryOfOrigin Country of origin of DACArecipient
+	 * **/
+	public void setCountryOfOrigin(String countryOfOrigin) {
 		this.countryOfOrigin = countryOfOrigin;
-		this.birthday = birthday;
-		this.validFromDate = validFromDate;
-		this.expirationDate = expirationDate;
+	}
+
+	/**
+	 * @param sex Country of origin of DACArecipient
+	 * **/
+	public void setSex(char sex) {
 		this.sex = sex;
 	}
 
+	/**
+	 * @param birthday Birthday of DACArecipient as JDN
+	 * **/
+	public void setBirthday(int birthday) {
+		this.birthday = birthday;
+	}
+
+	/**
+	 * @param validFromDate Valid from date of DACArecipient as JDN
+	 * **/
+	public void setValidFromDate(int validFromDate) {
+		this.validFromDate = validFromDate;
+	}
+
+	/**
+	 * @param expirationDate Expiration date of DACArecipient as JDN
+	 * **/
+	public void setExpirationDate(int expirationDate) {
+		this.expirationDate = expirationDate;
+	}
+
+
+	/**DESCRIPTION: Assigns parameters to corresponding instance variables of calling DACArecipient. */
+	public void setAll(String surname, String givenName, String uscisNumber, String countryOfOrigin, int birthday, int validFromDate, int expirationDate, char sex)
+	{
+		setSurname(surname);
+		setGivenName(givenName);
+		setUscisNumber(uscisNumber);
+		setCountryOfOrigin(countryOfOrigin);
+		setBirthday(birthday);
+		setValidFromDate(validFromDate);
+		setExpirationDate(expirationDate);
+		setSex(sex);
+	}
+
 	/***** OTHER REQUIRED METHODS *****/
-	//TODO: Write the toString method, remember to include documentation 
+	/**
+	* @return All variables as a formatted String
+	* **/
+	public String toString() {
+		return String.format("Surname: %s, Given Name: %s, USCIS Number: %s, Country of Origin: %s, Birthday: %d, "
+				+ "Valid From Date: %d, Expiration Date: %d, Sex: %c",
+				this.surname, this.givenName, this.uscisNumber, this.countryOfOrigin, this.birthday, this.validFromDate,
+				this.expirationDate, this.sex);
+	}
 
+	/**
+	 * @return whether two DACArecipients objects contain exactly the same data
+	 * **/
+	public boolean equals(DACArecipient other) {
+		return this.surname.equals(other.surname) && this.givenName.equals(other.givenName)
+				&& this.uscisNumber.equals(other.uscisNumber) && this.countryOfOrigin.equals(other.countryOfOrigin)
+				&& this.birthday == other.birthday && this.validFromDate == other.validFromDate
+				&& this.expirationDate == other.expirationDate;
+	}
 
-	//TODO: Write the equals method, remember to include documentation
  
-  
-	//TODO: Revise the following method to use the jdnToDate method to format the three dates.
-  /** DESCRIPTION: Prints to the console the Employment Authorization Card using the calling DACArecipient's instance variables.*/
+	/** DESCRIPTION: Prints to the console the Employment Authorization Card using the calling DACArecipient's instance variables.*/
   public String printCard()
   {
 		String card;
@@ -118,9 +247,9 @@ public class DACArecipient
 		card += String.format("║%-25s%-45S║%n", ASCII_ART_5, LABEL_BIRTH_COUNTRY);
 		card += String.format("║%-25s%-45s║%n", ASCII_ART_6, countryOfOrigin);
 		card += String.format("║%-25s%-15S%-30S║%n", ASCII_ART_7, LABEL_BIRTH_DATE, LABEL_SEX);
-		card += String.format("║%-25s%-15d%-30s║%n", ASCII_ART_8, birthday, sex);
-		card += String.format("║%-25s%-15S%-30d║%n", ASCII_ART_9, LABEL_VALID_DATE, validFromDate);
-		card += String.format("║%-25s%-15S%-30d║%n", "", LABEL_EXPIRE_DATE, expirationDate);
+		card += String.format("║%-25s%-15s%-30s║%n", ASCII_ART_8, jdnToDate(birthday), sex);
+		card += String.format("║%-25s%-15S%-30s║%n", ASCII_ART_9, LABEL_VALID_DATE, jdnToDate(validFromDate));
+		card += String.format("║%-25s%-15S%-30s║%n", "", LABEL_EXPIRE_DATE, jdnToDate(expirationDate));
 		card += String.format("║%-25s%-45s║%n", ASCII_CREDIT, LABEL_REENTRY_DISCLAIMER);
 		card += String.format("╚══════════════════════════════════════════════════════════════════════╝%n");
 		return card;
